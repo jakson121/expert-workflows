@@ -1,0 +1,4 @@
+interface:
+  display_name: "多 Agent 任务书"
+  short_description: "用 Grill Me 确认需求，预览并选用或定制专家标准，只交付任务书"
+  default_prompt: "请用 $multi-agent-brief 编写多 Agent 任务书。需求确认后预览项目标准，采用预设或自定义。另行确认方案和边界，验收并交付文稿后停止。"
