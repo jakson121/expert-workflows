@@ -8,11 +8,14 @@ Three skills for Codex. See what success looks like before work begins. Accept t
 
 ## Choose an entry point
 
-| Goal | Type in Codex | Result |
-|---|---|---|
-| Finish a task | [`$universal-workflow`](skills/universal-workflow/SKILL.md) | A deliverable and checks. Choose A to accept, B to customize, or C for basic checks. |
-| Plan work for a team | [`$multi-agent-brief`](skills/multi-agent-brief/SKILL.md) | A handoff document. Choose A or B. The skill checks the brief and stops before implementation. |
-| Design criteria or evaluate existing work | [`$expert-acceptance`](skills/expert-acceptance/SKILL.md) | A rubric, review, or recheck. A preview alone carries no score. |
+**Finish a task** · [`$universal-workflow`](skills/universal-workflow/SKILL.md)<br>
+A deliverable and checks. Choose A to accept, B to customize, or C for basic checks.
+
+**Plan work for a team** · [`$multi-agent-brief`](skills/multi-agent-brief/SKILL.md)<br>
+A handoff document. Choose A or B. The skill checks the brief and stops before implementation.
+
+**Design criteria or evaluate existing work** · [`$expert-acceptance`](skills/expert-acceptance/SKILL.md)<br>
+A rubric, review, or recheck. A preview alone carries no score.
 
 ## Install
 
@@ -82,11 +85,14 @@ Only unmodified workflow folders managed by this installer are upgraded. Previou
 
 Thanks to the authors below. Project links lead to current upstream instructions. Version links show the exact revisions we checked.
 
-| Author and project | Reference version | Use in this project |
-|---|---|---|
-| Matt Pocock · [Skills](https://github.com/mattpocock/skills) | [v1.3.2 · 688f28b](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | Bundled `grilling` with its [MIT license](dependencies/grilling-LICENSE.txt). Optional `grill-me` alias and `code-review`. Task dependencies draw on `to-tickets`. |
-| Jesse Vincent · [Superpowers](https://github.com/obra/superpowers) | [v7.1.0 · 522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | Optional `verification-before-completion`. Design references for task review, plan checks, counterexamples, and verifying review feedback. |
-| Garry Tan · [gstack](https://github.com/garrytan/gstack) | [v1.113.1.0 · 919b0d5](https://github.com/garrytan/gstack/tree/919b0d549f12725ac7c5fcc0931e1345308a1f46) | Optional software tools including `autoplan`, `plan-eng-review`, `review` and `qa`. Rubric design draws on `eval-plan`. |
+Matt Pocock · [Skills](https://github.com/mattpocock/skills) · [v1.3.2 · 688f28b](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194)<br>
+Bundled `grilling` with its [MIT license](dependencies/grilling-LICENSE.txt). Optional `grill-me` alias and `code-review`. Task dependencies draw on `to-tickets`.
+
+Jesse Vincent · [Superpowers](https://github.com/obra/superpowers) · [v7.1.0 · 522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195)<br>
+Optional `verification-before-completion`. Design references for task review, plan checks, counterexamples, and verifying review feedback.
+
+Garry Tan · [gstack](https://github.com/garrytan/gstack) · [v1.113.1.0 · 919b0d5](https://github.com/garrytan/gstack/tree/919b0d549f12725ac7c5fcc0931e1345308a1f46)<br>
+Optional software tools including `autoplan`, `plan-eng-review`, `review` and `qa`. Rubric design draws on `eval-plan`.
 
 [Module credits, update links and licensing](SOURCES.md) · [Software routing guide in Chinese](skills/universal-workflow/references/software.md)
 

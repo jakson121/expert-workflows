@@ -2,17 +2,20 @@
 
 **中文** · [English](README.en.md) · [下载 3.1.0](https://github.com/jakson121/expert-workflows/releases/download/v3.1.0/expert-workflows-3.1.0.zip) · [更新记录](CHANGELOG.md)
 
-给 Codex 的三个 Skill。动手前，先让你看到这次任务怎样才算做好。你可以直接采用，也可以只改最在意的那一项。
+给 Codex 的三个 Skill。动手前先看这次任务怎样才算做好。你可以直接采用，也可以只改最在意的那一项。
 
 ![狐狸用通用工作流执行任务，河狸用多 Agent 任务书做规划，两个入口都可以请中间的猫头鹰核对质量。](assets/workflows.webp)
 
 ## 从哪个入口开始
 
-| 你想做什么 | 在 Codex 里输入 | 你会得到什么 |
-|---|---|---|
-| 把任务做完 | [`$universal-workflow`](skills/universal-workflow/SKILL.md) | 成果和检查结果。可选 A 采用、B 自定义、C 跳过正式验收。 |
-| 先给团队写任务书 | [`$multi-agent-brief`](skills/multi-agent-brief/SKILL.md) | 一份可交接的任务书。仅 A 或 B，验收文稿后停止，不派发实施任务。 |
-| 单独定标准或检查成果 | [`$expert-acceptance`](skills/expert-acceptance/SKILL.md) | 五项标准、审查意见或复验结论。只要预览时不打分。 |
+**把任务做完** · [`$universal-workflow`](skills/universal-workflow/SKILL.md)<br>
+成果和检查结果。可选 A 采用、B 自定义、C 跳过正式验收。
+
+**先给团队写任务书** · [`$multi-agent-brief`](skills/multi-agent-brief/SKILL.md)<br>
+一份可交接的任务书。仅 A 或 B，验收文稿后停止，不派发实施任务。
+
+**单独定标准或检查成果** · [`$expert-acceptance`](skills/expert-acceptance/SKILL.md)<br>
+五项标准、审查意见或复验结论。只要预览时不打分。
 
 ## 安装
 
@@ -82,11 +85,14 @@ python install.py --check
 
 感谢下列作者。版本指本项目核对过的上游快照。点击项目名可找最新版，点击版本可查当时的源码。
 
-| 作者与上游 | 参考版本 | 本项目如何使用 |
-|---|---|---|
-| Matt Pocock · [Skills](https://github.com/mattpocock/skills) | [v1.3.2 · 688f28b](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194) | 随包附原版 `grilling` 及 [MIT 许可](dependencies/grilling-LICENSE.txt)。`grill-me` 为可选入口。`code-review` 可按需调用，并参考 `to-tickets` 的依赖组织。 |
-| Jesse Vincent · [Superpowers](https://github.com/obra/superpowers) | [v7.1.0 · 522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195) | 可按需调用 `verification-before-completion`。参考子任务复核、计划检查、反例测试和审查意见核实方法。 |
-| Garry Tan · [gstack](https://github.com/garrytan/gstack) | [v1.113.1.0 · 919b0d5](https://github.com/garrytan/gstack/tree/919b0d549f12725ac7c5fcc0931e1345308a1f46) | 软件任务按需使用 `autoplan`、`plan-eng-review`、`review`、`qa` 等模块。参考 `eval-plan` 检查评分办法。 |
+Matt Pocock · [Skills](https://github.com/mattpocock/skills) · [v1.3.2 · 688f28b](https://github.com/mattpocock/skills/tree/688f28b1fffc493a91d0d92f4a41ec1a8a853194)<br>
+随包附原版 `grilling` 及 [MIT 许可](dependencies/grilling-LICENSE.txt)。`grill-me` 为可选入口。`code-review` 可按需调用，并参考 `to-tickets` 的依赖组织。
+
+Jesse Vincent · [Superpowers](https://github.com/obra/superpowers) · [v7.1.0 · 522986d](https://github.com/obra/superpowers/tree/522986dabe61efd8bee711a6ffe30df679cf6195)<br>
+可按需调用 `verification-before-completion`。参考子任务复核、计划检查、反例测试和审查意见核实方法。
+
+Garry Tan · [gstack](https://github.com/garrytan/gstack) · [v1.113.1.0 · 919b0d5](https://github.com/garrytan/gstack/tree/919b0d549f12725ac7c5fcc0931e1345308a1f46)<br>
+软件任务按需使用 `autoplan`、`plan-eng-review`、`review`、`qa` 等模块。参考 `eval-plan` 检查评分办法。
 
 [逐项来源、更新入口与许可说明](SOURCES.md) · [软件任务的可选技能](skills/universal-workflow/references/software.md)
 
