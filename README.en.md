@@ -6,6 +6,13 @@ Three skills for Codex. See what success looks like before work begins. Accept t
 
 ![A fox carries out the work, a beaver plans it, and an owl between them checks quality for both workflows.](assets/workflows.webp)
 
+<details>
+<summary>Show the workflow diagram and optional steps</summary>
+
+![Both paths use five shared criteria. Only the task workflow offers C. The brief workflow ends after checking the document.](assets/flow.en.png)
+
+</details>
+
 ## Choose an entry point
 
 **Finish a task** · [`$universal-workflow`](skills/universal-workflow/SKILL.md)<br>

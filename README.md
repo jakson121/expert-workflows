@@ -6,6 +6,13 @@
 
 ![狐狸用通用工作流执行任务，河狸用多 Agent 任务书做规划，两个入口都可以请中间的猫头鹰核对质量。](assets/workflows.webp)
 
+<details>
+<summary>展开流程图，看看哪些步骤可以跳过</summary>
+
+![两条路线共用五项验收标准。只有通用工作流可以选择 C。任务书只验文稿，交付后停止。](assets/flow.zh.png)
+
+</details>
+
 ## 从哪个入口开始
 
 **把任务做完** · [`$universal-workflow`](skills/universal-workflow/SKILL.md)<br>
