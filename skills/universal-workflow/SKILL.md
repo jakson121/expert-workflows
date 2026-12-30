@@ -2,7 +2,7 @@
 name: universal-workflow
 description: "Use for requested workflow execution, multi-stage tasks, and carrying out an existing brief. 通用工作流，适合绝大部分需要交付成果的任务。可直接执行，也可接手多 Agent 任务书组织协作。简单问答或单处改字通常无需自动启用。"
 metadata:
-  version: "3.2.0"
+  version: "1.0.0"
 ---
 
 # 通用工作流

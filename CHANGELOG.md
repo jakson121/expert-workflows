@@ -1,19 +1,21 @@
-# 版本记录 · Changes
+# 版本记录 · Changelog
 
-## 3.2.0
+## 1.0.0 · 2026-12-30
 
-- 通用工作流可直接接手已有任务书，也可先规划再按用户指令执行。已确认的需求、分工和自定义标准可跨对话复用。 / Execute an existing brief or plan first and then execute on request. Confirmed scope, roles and custom criteria carry over across conversations.
-- 任务书提供简短的执行交接，引用材料、依赖、标准和未决项。只要求规划仍然止于文稿。 / Briefs point to inputs, dependencies, criteria and open decisions. Planning alone still stops with the document.
-- 中英文图解和调用示例按适用场景区分入口。专家验收规则、安装目录和访谈依赖保持不变。 / Bilingual guides and examples explain when to use each skill. The rubric rules, installation paths and interview dependency are unchanged.
-- 安装指南按平台区分命令，补充安装检查、更新与常见问题。 / Platform-specific installation, verification, upgrade and troubleshooting instructions.
+Expert Workflows 首个正式版。三个 Skill 共用同一版本号。
 
-## 3.1.0
+- **通用工作流**适合绝大部分任务。预览验收标准后，可以直接采用、自定义或跳过正式验收。
+- **多 Agent 任务书**为复杂且可拆分的任务明确分工、依赖和验收标准。只要求规划时，交付任务书后即停止。收到执行指令后，通用工作流可沿用已确认的方案。
+- **专家质量验收**可单独复核已有成果。主 Agent 对照原始要求检查证据，并验证各部分整合后的结果。
 
-首个公开发布包。三个 Skill 共享版本号。 / First public bundle, with a shared version across all three skills.
+[安装](README.md#安装) · [从测试版升级](README.md#升级) · [来源与版本](SOURCES.md)
 
-- 通用流程先展示五项标准，再选采用、自定义或跳过。 / Preview five criteria before choosing preset, custom, or basic checks.
-- 任务书只提供采用或定制，需求与方案分别确认，交付文稿后停止。 / Briefs always include acceptance. Requirements and planning are confirmed separately. Work stops at handoff.
-- 共用专家技能保存同一套标准用于预览、验收和复验。 / The shared skill uses one rubric for preview, evaluation and rechecks.
-- 提供离线安装、校验和有备份的更新。 / Offline installation, verification and updates with backups.
+### English
 
-[使用说明](README.md) · [English](README.en.md) · [来源 / Sources](SOURCES.md)
+This is the first stable release of Expert Workflows. All three skills share one version number.
+
+- **Universal Workflow** handles most tasks. Preview the criteria, then accept them, customize them or skip formal review.
+- **Multi-Agent Brief** defines responsibilities, dependencies and acceptance criteria for complex work. A planning request ends with the brief. When you request execution, Universal Workflow can pick up the agreed plan.
+- **Expert Acceptance** can review existing work independently. The lead agent checks evidence against the original requirements and tests the integrated result.
+
+[Installation](README.en.md#installation) · [Upgrading from a test build](README.en.md#upgrading) · [Sources and versions](SOURCES.md)

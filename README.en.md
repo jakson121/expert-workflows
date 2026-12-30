@@ -1,6 +1,6 @@
 # Expert Workflows
 
-[简体中文](README.md) · **English**　|　[Download v3.2.0](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip) · [Installation](#installation) · [Usage](#usage) · [Upgrading](#upgrading) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · **English**　|　[Download v1.0.0](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip) · [Installation](#installation) · [Usage](#usage) · [Upgrading](#upgrading) · [Changelog](CHANGELOG.md)
 
 Three skills for Codex. Complete a task, plan work across multiple agents, or independently review a deliverable.
 
@@ -18,7 +18,7 @@ Three skills for Codex. Complete a task, plan work across multiple agents, or in
 
 ### 1. Download and extract
 
-Download [expert-workflows-3.2.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip). Extract it and open a terminal in the directory containing `install.py`.
+Download [expert-workflows-1.0.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip). Extract it and open a terminal in the directory containing `install.py`.
 
 ### 2. Install and check
 
@@ -38,7 +38,7 @@ python3 ./install.py
 python3 ./install.py --check
 ```
 
-The check should print `Expert Workflows 3.2.0` and end with `Verification complete.` The default destination is `~/.agents/skills/` for the current user. The installer keeps any existing copy of `grilling`.
+The check should print `Expert Workflows 1.0.0` and end with `Verification complete.` The default destination is `~/.agents/skills/` for the current user. The installer keeps any existing copy of `grilling`.
 
 ### 3. Verify in Codex
 
@@ -53,7 +53,7 @@ The expected answer is **3 °C**. If the skills do not appear, restart Codex and
 <details>
 <summary>Verify the download, preview changes or install manually</summary>
 
-- **Check the archive**　Download the [SHA-256 checksum](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip.sha256) alongside the ZIP. Run `Get-FileHash .\expert-workflows-3.2.0.zip -Algorithm SHA256` on Windows, `shasum -a 256 expert-workflows-3.2.0.zip` on macOS, or `sha256sum expert-workflows-3.2.0.zip` on Linux. Compare the result with the downloaded checksum.
+- **Check the archive**　Download the [SHA-256 checksum](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip.sha256) alongside the ZIP. Run `Get-FileHash .\expert-workflows-1.0.0.zip -Algorithm SHA256` on Windows, `shasum -a 256 expert-workflows-1.0.0.zip` on macOS, or `sha256sum expert-workflows-1.0.0.zip` on Linux. Compare the result with the downloaded checksum.
 - **Preview changes**　Append `--dry-run` to the installation command in step 2 to see the plan without writing files.
 - **Manual setup**　Copy the three folders inside [skills](skills) into `~/.agents/skills/`. Each folder must contain its own `SKILL.md`. If `grilling` is missing, copy [dependencies/grilling](dependencies/grilling) alongside the other skills and put the [upstream license](dependencies/grilling-LICENSE.txt) in that folder as `LICENSE`. Maintain manual copies by hand.
 
@@ -110,6 +110,8 @@ Multi-agent execution requires a host that supports delegation. The lead agent i
 </details>
 
 ## Upgrading
+
+These steps also work if your test build has a higher version number than 1.0.0. The installer compares file contents.
 
 Download and extract the new version from [Releases](https://github.com/jakson121/expert-workflows/releases). In the directory containing the **new** `install.py`, preview the changes. Review the plan before applying and checking the update.
 

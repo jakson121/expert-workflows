@@ -1,6 +1,6 @@
 # Expert Workflows
 
-**简体中文** · [English](README.en.md)　|　[下载 v3.2.0](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip) · [安装](#安装) · [使用示例](#使用示例) · [升级](#升级) · [更新记录](CHANGELOG.md)
+**简体中文** · [English](README.en.md)　|　[下载 v1.0.0](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip) · [安装](#安装) · [使用示例](#使用示例) · [升级](#升级) · [更新记录](CHANGELOG.md)
 
 为 Codex 提供三个可独立调用的 Skill。直接执行任务、规划多 Agent 分工，或对已有成果进行独立验收。
 
@@ -18,7 +18,7 @@
 
 ### 1. 下载并解压
 
-下载 [expert-workflows-3.2.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip)，解压后进入包含 `install.py` 的目录，在该目录打开终端。
+下载 [expert-workflows-1.0.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip)，解压后进入包含 `install.py` 的目录，在该目录打开终端。
 
 ### 2. 安装并检查
 
@@ -38,7 +38,7 @@ python3 ./install.py
 python3 ./install.py --check
 ```
 
-检查输出应包含 `Expert Workflows 3.2.0`，并以 `Verification complete.` 结束。默认安装到当前用户的 `~/.agents/skills/`，保留已有的 `grilling`。
+检查输出应包含 `Expert Workflows 1.0.0`，并以 `Verification complete.` 结束。默认安装到当前用户的 `~/.agents/skills/`，保留已有的 `grilling`。
 
 ### 3. 在 Codex 中验证
 
@@ -53,7 +53,7 @@ $universal-workflow 跳过正式验收，计算 +2、−4、+3 ℃ 的平均绝�
 <details>
 <summary>校验下载文件、预览安装或手动安装</summary>
 
-- **校验下载**　将 [SHA-256 校验文件](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip.sha256) 与 ZIP 放在同一目录。Windows 可用 `Get-FileHash .\expert-workflows-3.2.0.zip -Algorithm SHA256`，macOS 可用 `shasum -a 256 expert-workflows-3.2.0.zip`，Linux 可用 `sha256sum expert-workflows-3.2.0.zip`。将输出与校验文件中的摘要比对。
+- **校验下载**　将 [SHA-256 校验文件](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip.sha256) 与 ZIP 放在同一目录。Windows 可用 `Get-FileHash .\expert-workflows-1.0.0.zip -Algorithm SHA256`，macOS 可用 `shasum -a 256 expert-workflows-1.0.0.zip`，Linux 可用 `sha256sum expert-workflows-1.0.0.zip`。将输出与校验文件中的摘要比对。
 - **预览安装**　在第 2 步的安装命令末尾加 `--dry-run`，只查看计划，不写入文件。
 - **手动安装**　将 [skills](skills) 下的三个文件夹分别复制到 `~/.agents/skills/`，确保每个文件夹直接包含 `SKILL.md`。若缺少 `grilling`，将 [dependencies/grilling](dependencies/grilling) 复制到同级，再把[上游许可](dependencies/grilling-LICENSE.txt)放入该文件夹并命名为 `LICENSE`。手动安装的副本需手动更新。
 
@@ -108,6 +108,8 @@ $universal-workflow 请按附件《仿真报告-多Agent任务书.md》v2 组织
 </details>
 
 ## 升级
+
+如果安装过早期测试版，即使它的版本号更大，也可以按以下步骤更新到 1.0.0。安装器会比对文件内容。
 
 从 [Releases](https://github.com/jakson121/expert-workflows/releases) 下载并解压新版本。在**新版** `install.py` 所在目录，先预览改动，确认范围后执行更新并检查。
 

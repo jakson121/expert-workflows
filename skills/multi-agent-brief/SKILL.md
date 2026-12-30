@@ -2,7 +2,7 @@
 name: multi-agent-brief
 description: "Use to plan complex, decomposable work and hand it off for execution. 多 Agent 任务书适合复杂且可拆分的任务，负责规划和修订分工、接口与验收办法。执行已有任务书用通用工作流。"
 metadata:
-  version: "3.2.0"
+  version: "1.0.0"
 ---
 
 # 多 Agent 任务书
