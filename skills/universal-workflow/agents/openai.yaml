@@ -1,4 +1,4 @@
 interface:
-  display_name: "通用任务工作流"
-  short_description: "需求明确后先看五项验收标准，再选采用、自定义或跳过正式验收"
-  default_prompt: "请用 $universal-workflow 完成这项任务。如未选验收方式，先给我本次标准简版，再让我选采用、自定义或跳过。"
+  display_name: "通用工作流"
+  short_description: "直接完成任务，或沿用已确认的任务书组织多个 Agent 协作执行"
+  default_prompt: "请用 $universal-workflow 完成任务，已有任务书就沿用已确认的分工和标准，只补缺口。"

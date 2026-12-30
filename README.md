@@ -1,92 +1,142 @@
 # Expert Workflows
 
-**中文** · [English](README.en.md) · [下载 3.1.0](https://github.com/jakson121/expert-workflows/releases/download/v3.1.0/expert-workflows-3.1.0.zip) · [更新记录](CHANGELOG.md)
+**简体中文** · [English](README.en.md)　|　[下载 v3.2.0](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip) · [安装](#安装) · [使用示例](#使用示例) · [升级](#升级) · [更新记录](CHANGELOG.md)
 
-给 Codex 的三个 Skill。动手前先看这次任务怎样才算做好。你可以直接采用，也可以只改最在意的那一项。
+为 Codex 提供三个可独立调用的 Skill。直接执行任务、规划多 Agent 分工，或对已有成果进行独立验收。
 
-![狐狸用通用工作流执行任务，河狸用多 Agent 任务书做规划，两个入口都可以请中间的猫头鹰核对质量。](assets/workflows.webp)
+![狐狸负责执行，河狸规划分工，猫头鹰检查交付质量。](assets/workflows.webp)
 
-<details>
-<summary>展开流程图，看看哪些步骤可以跳过</summary>
-
-![两条路线共用五项验收标准。只有通用工作流可以选择 C。任务书只验文稿，交付后停止。](assets/flow.zh.png)
-
-</details>
-
-## 从哪个入口开始
-
-**把任务做完** · [`$universal-workflow`](skills/universal-workflow/SKILL.md)<br>
-成果和检查结果。可选 A 采用、B 自定义、C 跳过正式验收。
-
-**先给团队写任务书** · [`$multi-agent-brief`](skills/multi-agent-brief/SKILL.md)<br>
-一份可交接的任务书。仅 A 或 B，验收文稿后停止，不派发实施任务。
-
-**单独定标准或检查成果** · [`$expert-acceptance`](skills/expert-acceptance/SKILL.md)<br>
-五项标准、审查意见或复验结论。只要预览时不打分。
+| 适用场景 | Skill | 交付内容 |
+| --- | --- | --- |
+| 绝大部分任务 | [通用工作流](skills/universal-workflow/SKILL.md) | 完成任务，交付成果和检查结果 |
+| 复杂且可拆分的任务 | [多 Agent 任务书](skills/multi-agent-brief/SKILL.md) | 明确分工、依赖、交接方式和验收标准 |
+| 需要检查已有成果 | [专家质量验收](skills/expert-acceptance/SKILL.md) | 按原始要求复核，给出证据、问题与结论 |
 
 ## 安装
 
-**最简单的方式**是把这句话发给能访问 GitHub 和本机文件的 Codex。
+**环境要求**　Codex 和 Python 3.10 或更高版本。安装脚本离线运行，仅使用 Python 标准库。已安装旧版的用户请直接查看[升级](#升级)。
+
+### 1. 下载并解压
+
+下载 [expert-workflows-3.2.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip)，解压后进入包含 `install.py` 的目录，在该目录打开终端。
+
+### 2. 安装并检查
+
+按操作系统选择一组命令。第一条安装，第二条核对本机文件与当前版本。
+
+**Windows · PowerShell**
+
+```powershell
+py -3 .\install.py
+py -3 .\install.py --check
+```
+
+**macOS / Linux · Terminal**
+
+```sh
+python3 ./install.py
+python3 ./install.py --check
+```
+
+检查输出应包含 `Expert Workflows 3.2.0`，并以 `Verification complete.` 结束。默认安装到当前用户的 `~/.agents/skills/`，保留已有的 `grilling`。
+
+### 3. 在 Codex 中验证
+
+新建对话，输入 `$` 选择 `universal-workflow`，发送以下示例。
 
 ```text
-请从 https://github.com/jakson121/expert-workflows 下载 v3.1.0，查看 install.py 后执行安装和 --check。保留本机已有的定制内容，最后报告可用的入口。
+$universal-workflow 跳过正式验收，计算 +2、−4、+3 ℃ 的平均绝对误差。
 ```
 
-也可以[下载 ZIP](https://github.com/jakson121/expert-workflows/releases/download/v3.1.0/expert-workflows-3.1.0.zip)，解压后在 `install.py` 所在目录运行。需要 Python 3.10 或更新版本，无需安装第三方库。
-
-```shell
-python install.py
-python install.py --check
-```
-
-Windows 也可使用 `py`，macOS 或 Linux 可使用 `python3`。安装器离线运行，默认放在 [Codex 用户技能目录](https://learn.chatgpt.com/docs/build-skills) `~/.agents/skills/`。已有的 `grilling` 会保留。安装后新建对话，输入 `$` 查看入口。若列表没有刷新，重启 Codex。
+预期结果为 **3 ℃**。若列表尚未刷新，重启 Codex 后重试。更多信息见 [Codex 技能发现规则](https://developers.openai.com/codex/skills/)。
 
 <details>
-<summary>预览安装、手动复制或排查同名冲突</summary>
+<summary>校验下载文件、预览安装或手动安装</summary>
 
-- `python install.py --dry-run` 只显示计划。`--check` 核对文件和版本，实际调用还要在 Codex 中试一次。
-- 手动安装时将 [skills](skills) 下三个文件夹和缺少的 [grilling](dependencies/grilling) 分别复制到用户技能目录，每个文件夹内直接包含 `SKILL.md`。把[原许可](dependencies/grilling-LICENSE.txt)放在复制的 `grilling` 文件夹中。
-- 安装器检查 `~/.agents/skills` 和 `~/.codex/skills`，另有 `CODEX_HOME` 时也检查其 `skills`。同名冲突、版本混用或本地修改会暂停写入。先把需要保留的目录备份到技能搜索范围外，核对修改后再合并。
-- 只读试用可以直接贴入下方第一条，看看是否先出现五项预览。
+- **校验下载**　将 [SHA-256 校验文件](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip.sha256) 与 ZIP 放在同一目录。Windows 可用 `Get-FileHash .\expert-workflows-3.2.0.zip -Algorithm SHA256`，macOS 可用 `shasum -a 256 expert-workflows-3.2.0.zip`，Linux 可用 `sha256sum expert-workflows-3.2.0.zip`。将输出与校验文件中的摘要比对。
+- **预览安装**　在第 2 步的安装命令末尾加 `--dry-run`，只查看计划，不写入文件。
+- **手动安装**　将 [skills](skills) 下的三个文件夹分别复制到 `~/.agents/skills/`，确保每个文件夹直接包含 `SKILL.md`。若缺少 `grilling`，将 [dependencies/grilling](dependencies/grilling) 复制到同级，再把[上游许可](dependencies/grilling-LICENSE.txt)放入该文件夹并命名为 `LICENSE`。手动安装的副本需手动更新。
 
 </details>
 
-## 试一次
+## 使用示例
 
-下面三条分别发送即可。用自己的材料替换例子。
-
-```text
-$universal-workflow 三次测温误差为 +2、−4、+3 ℃。帮我用一段话讲清平均绝对误差与平均偏差的区别。
-```
+**直接执行**　未指定验收方式时，先预览 5 项标准，再选 A 采用、B 自定义或 C 跳过正式验收。选择 C 仍保留基本检查。
 
 ```text
-$multi-agent-brief 给两位助教写一份分班成绩统计任务书。缺考不计入人数，零分要算，源表只读。
+$universal-workflow 对比这三组仿真结果，整理成一页组会报告。
 ```
+
+**仅编写任务书**　确认需求、方案和边界后交付文稿。任务书支持 A 或 B，始终验收文稿。此时不会派发实施任务。
 
 ```text
-$expert-acceptance 先给这份报告拟五项验收标准，展开最重要的一项。先不评分，不改原稿。
+$multi-agent-brief 为参数核对、结果绘图和报告撰写安排分工，列出每项交付物和验收办法。
 ```
 
-## 工作流怎样衔接
+**单独审查**　对照原始材料检查已有成果，也可以只制定标准或复验修订稿。
 
-1. **问清需求。** 通用工作流按需访谈。任务书先用 Grill Me 确认目标、约束和失败样例。
-2. **预览标准。** 两个入口共用专家验收。主 Agent 先检查标准能否发现错误，再用五行展示重点、分值和达标结果。可随时要求展开某一项。
-3. **选择或修改。** 回复 `A` 采用。回复 `B，分母复核提高到 40 分，其他项帮我平衡`，只看变化，确认后继续。任务书会把修改与方案边界一起确认。通用任务另可选 `C`，提前说“跳过验收”就直接做基本检查。
-4. **核实结果。** 正式验收需实得至少 95/100，关键要求全部核实且无未解决的重要问题。证据不足时标为“尚未验证”。任务书把未来子任务和整体验收写进文档，本轮只给文稿评分。
-
-例如，两个助教都漏掉一名零分学生，两张表仍会相符。验收时要从原始名单重新数人，才能发现这个错误。
-
-## 后续更新
-
-优先从[本项目 Releases](https://github.com/jakson121/expert-workflows/releases) 下载新版。在新版目录执行以下命令，或使用 Git 拉取后再运行。
-
-```shell
-python install.py --update --dry-run
-python install.py --update
-python install.py --check
+```text
+$expert-acceptance 对照原始工况表，复核报告中的数字和结论。列出依据，保留原稿。
 ```
 
-只更新本安装器管理且未修改的三个 Skill，旧版保存在 `~/.expert-workflows/backups/`。手动安装的副本请自行比对。外部技能跟随各自项目更新。随包的访谈技能已有副本时不会被自动替换。
+## 两个 Skill 怎样联动
+
+![通用工作流可以接手多 Agent 任务书。已确认的需求、分工和验收标准直接沿用。](assets/flow.zh.png)
+
+**一次安排规划和执行**　可以在开头写明执行条件。方案确认、任务书验收合格后，通用工作流接手并组织协作。
+
+```text
+$universal-workflow 请先用 $multi-agent-brief 规划三组仿真的参数核对、绘图和报告撰写。方案确认后，组织多个 Agent 按任务书执行，交付一页组会报告。
+```
+
+**接手已有任务书**　新对话中附上任务书和必要材料，指定版本。已确定的需求、分工和验收权重直接沿用，只补充缺失或有变化的部分。
+
+```text
+$universal-workflow 请按附件《仿真报告-多Agent任务书.md》v2 组织多个 Agent 执行，交付整合后的报告。
+```
+
+多 Agent 执行需要当前环境支持分派。主 Agent 会独立核对整合成果。例如，各自生成的统计表可能同时漏掉零分学生，回到原始名单重新计数才能发现问题。
+
+<details>
+<summary>验收规则与自定义权重</summary>
+
+- 新任务先澄清需求。主 Agent 根据任务拟定 5 项标准，检查反例后展示检查项、分值和通过条件。
+- 回复 `B，把数据复核调到 40 分，其余权重相应调整`，即可查看变更。确认后，后续执行和复验沿用同一版标准。
+- 正式验收至少达到 95/100，满足全部关键要求，且无未解决的致命或重要问题，才算通过。没有明确失败但缺少关键证据时，标为“尚未验证”。
+- [用三行数据试验任务交接、改权重和异常处理](tests/handoff.md)
+
+</details>
+
+## 升级
+
+从 [Releases](https://github.com/jakson121/expert-workflows/releases) 下载并解压新版本。在**新版** `install.py` 所在目录，先预览改动，确认范围后执行更新并检查。
+
+**Windows · PowerShell**
+
+```powershell
+py -3 .\install.py --update --dry-run
+py -3 .\install.py --update
+py -3 .\install.py --check
+```
+
+**macOS / Linux · Terminal**
+
+```sh
+python3 ./install.py --update --dry-run
+python3 ./install.py --update
+python3 ./install.py --check
+```
+
+安装器只替换由它安装且未被本地修改的副本。旧文件保存在 `~/.expert-workflows/backups/`。已有的 `grilling` 不会自动更新，更新入口见[来源与版本](SOURCES.md)。
+
+## 常见问题
+
+| 现象 | 处理方法 |
+| --- | --- |
+| Windows 找不到 `py` | 运行 `python --version`。如版本不低于 3.10，将命令中的 `py -3` 换为 `python`。 |
+| `Duplicate` 或列表中出现同名 Skill | 检查 `~/.agents/skills/`、`~/.codex/skills/`、自定义 `CODEX_HOME` 和项目内的 `.agents/skills/`。把多余副本备份到搜索目录之外。 |
+| `Different files` 或 `Unmanaged or edited` | 查看冲突路径。由安装器安装的旧版按上方步骤升级。手动安装或改动过的文件请先备份并逐项合并。 |
+| `Package mismatch` | 重新下载完整 ZIP，解压到新目录，避免混用不同版本的文件。 |
 
 ## 来源、版本与致谢
 

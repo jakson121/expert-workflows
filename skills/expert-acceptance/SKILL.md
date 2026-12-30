@@ -2,7 +2,7 @@
 name: expert-acceptance
 description: "Use when drafting, previewing or checking acceptance criteria, assessing deliverables or rechecking fixes. 适用于预览、定制和核查验收标准，以及独立验收与复验。"
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 
 # 专家质量验收

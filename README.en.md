@@ -1,92 +1,144 @@
 # Expert Workflows
 
-[中文](README.md) · **English** · [Download 3.1.0](https://github.com/jakson121/expert-workflows/releases/download/v3.1.0/expert-workflows-3.1.0.zip) · [Changes](CHANGELOG.md)
+[简体中文](README.md) · **English**　|　[Download v3.2.0](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip) · [Installation](#installation) · [Usage](#usage) · [Upgrading](#upgrading) · [Changelog](CHANGELOG.md)
 
-Three skills for Codex. See what success looks like before work begins. Accept the proposed criteria, or change just the part you care about.
+Three skills for Codex. Complete a task, plan work across multiple agents, or independently review a deliverable.
 
-![A fox carries out the work, a beaver plans it, and an owl between them checks quality for both workflows.](assets/workflows.webp)
+![A fox carries out the work, a beaver plans it, and an owl checks the result.](assets/workflows.webp)
+
+| Use case | Skill | What you get |
+| --- | --- | --- |
+| Most tasks | [Universal Workflow](skills/universal-workflow/SKILL.md) | A finished deliverable and verification results |
+| Complex work split into separate tasks | [Multi-Agent Brief](skills/multi-agent-brief/SKILL.md) | A plan with responsibilities, dependencies, handoffs and acceptance criteria |
+| Reviewing existing work | [Expert Acceptance](skills/expert-acceptance/SKILL.md) | Findings, evidence and a verdict against the original requirements |
+
+## Installation
+
+**Requirements**　Codex and Python 3.10 or later. The installer runs offline using only the Python standard library. For an existing installation, see [Upgrading](#upgrading).
+
+### 1. Download and extract
+
+Download [expert-workflows-3.2.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip). Extract it and open a terminal in the directory containing `install.py`.
+
+### 2. Install and check
+
+Run the pair of commands for your platform. The first installs the skills. The second compares the installed files with the bundle.
+
+**Windows · PowerShell**
+
+```powershell
+py -3 .\install.py
+py -3 .\install.py --check
+```
+
+**macOS / Linux · Terminal**
+
+```sh
+python3 ./install.py
+python3 ./install.py --check
+```
+
+The check should print `Expert Workflows 3.2.0` and end with `Verification complete.` The default destination is `~/.agents/skills/` for the current user. The installer keeps any existing copy of `grilling`.
+
+### 3. Verify in Codex
+
+Open a new conversation, type `$`, select `universal-workflow` and try the following prompt.
+
+```text
+$universal-workflow Skip formal scoring. Calculate the mean absolute error for +2, −4 and +3 °C.
+```
+
+The expected answer is **3 °C**. If the skills do not appear, restart Codex and try again. See [how Codex discovers skills](https://developers.openai.com/codex/skills/).
 
 <details>
-<summary>Show the workflow diagram and optional steps</summary>
+<summary>Verify the download, preview changes or install manually</summary>
 
-![Both paths use five shared criteria. Only the task workflow offers C. The brief workflow ends after checking the document.](assets/flow.en.png)
+- **Check the archive**　Download the [SHA-256 checksum](https://github.com/jakson121/expert-workflows/releases/download/v3.2.0/expert-workflows-3.2.0.zip.sha256) alongside the ZIP. Run `Get-FileHash .\expert-workflows-3.2.0.zip -Algorithm SHA256` on Windows, `shasum -a 256 expert-workflows-3.2.0.zip` on macOS, or `sha256sum expert-workflows-3.2.0.zip` on Linux. Compare the result with the downloaded checksum.
+- **Preview changes**　Append `--dry-run` to the installation command in step 2 to see the plan without writing files.
+- **Manual setup**　Copy the three folders inside [skills](skills) into `~/.agents/skills/`. Each folder must contain its own `SKILL.md`. If `grilling` is missing, copy [dependencies/grilling](dependencies/grilling) alongside the other skills and put the [upstream license](dependencies/grilling-LICENSE.txt) in that folder as `LICENSE`. Maintain manual copies by hand.
 
 </details>
 
-## Choose an entry point
+## Usage
 
-**Finish a task** · [`$universal-workflow`](skills/universal-workflow/SKILL.md)<br>
-A deliverable and checks. Choose A to accept, B to customize, or C for basic checks.
+The skill files are written in Chinese. You can request replies in English.
 
-**Plan work for a team** · [`$multi-agent-brief`](skills/multi-agent-brief/SKILL.md)<br>
-A handoff document. Choose A or B. The skill checks the brief and stops before implementation.
-
-**Design criteria or evaluate existing work** · [`$expert-acceptance`](skills/expert-acceptance/SKILL.md)<br>
-A rubric, review, or recheck. A preview alone carries no score.
-
-## Install
-
-**Ask Codex** if it can access GitHub and your local files.
+**Complete a task**　By default, review five proposed criteria and choose A to accept, B to customize or C to skip formal scoring. Basic checks still run under C.
 
 ```text
-Download v3.1.0 from https://github.com/jakson121/expert-workflows. Inspect install.py, install the skills and run --check. Preserve my customizations and list the available entry points.
+$universal-workflow Compare the results of these three simulations and prepare a one-page lab report.
 ```
 
-Or [download the ZIP](https://github.com/jakson121/expert-workflows/releases/download/v3.1.0/expert-workflows-3.1.0.zip), extract it and run these commands from the folder containing `install.py`. Use Python 3.10 or later. No third-party packages are needed.
+**Write a brief only**　Confirm the requirements, approach and scope. The brief supports A or B. It is always checked, and a planning-only request stops at the document.
 
-```shell
-python install.py
-python install.py --check
+```text
+$multi-agent-brief Plan input checks, plotting and report writing. Specify each deliverable and how to verify it.
 ```
 
-On Windows you can also use `py`. On macOS or Linux try `python3`. The installer works offline and targets the [Codex user skills directory](https://learn.chatgpt.com/docs/build-skills) at `~/.agents/skills/`. It keeps any existing `grilling` installation. Start a new conversation and type `$` to find the skills. Restart Codex if the list has not refreshed.
+**Review an existing result**　Check a deliverable against the source material, define criteria or recheck a revised version.
+
+```text
+$expert-acceptance Check the report's figures and conclusions against the original simulation inputs. Cite the evidence and leave the report unchanged.
+```
+
+## Combining the workflows
+
+![Universal Workflow can take over a Multi-Agent Brief and reuse confirmed requirements, assignments and acceptance criteria.](assets/flow.en.png)
+
+**Plan and execute in one request**　Specify when work should start. Once you confirm the plan and the brief passes review, Universal Workflow coordinates the agents.
+
+```text
+$universal-workflow Use $multi-agent-brief to plan input checks, plotting and writing for three simulations. Once I confirm the plan, have multiple agents carry it out and deliver a one-page lab report.
+```
+
+**Use an existing brief**　In a new conversation, attach the brief and required inputs. Identify the version to use. Only missing information or changes require follow-up. Confirmed roles and custom weights carry over.
+
+```text
+$universal-workflow Have multiple agents carry out the attached simulation-brief.md v2 and deliver the combined report.
+```
+
+Multi-agent execution requires a host that supports delegation. The lead agent independently checks the combined result. For example, two matching tables can both omit a student who scored zero. Recounting from the original roster catches that error.
 
 <details>
-<summary>Preview, install by hand, or resolve duplicate names</summary>
+<summary>Acceptance criteria and custom weights</summary>
 
-- `python install.py --dry-run` shows the plan. `--check` compares files and versions. Try a prompt below to check the behavior in Codex.
-- To install manually, copy the three folders inside [skills](skills) and, if missing, [grilling](dependencies/grilling) into the user skills directory. Each folder should contain its own `SKILL.md`. Keep the [original license](dependencies/grilling-LICENSE.txt) in the copied `grilling` folder.
-- The installer checks `~/.agents/skills` and `~/.codex/skills` as well as the `skills` directory under a custom `CODEX_HOME`. It stops on conflicts, mixed bundle versions or edited workflow files. Back up any customized folders outside the search path and merge your edits manually.
-- To try a read-only task, send the first example below and look for the five proposed criteria.
+- The lead agent clarifies the goal, drafts five criteria and tests them against a counterexample. The preview shows each check, its weight and the expected result.
+- Reply `B, give data verification 40 points and rebalance the rest` to see the changes. The same agreed criteria apply to execution and rechecks.
+- Passing requires at least 95/100, all critical requirements verified and no unresolved critical or important issues. If no failure is established but key evidence is missing, the result remains unverified.
+- [Try the handoff, revision and error scenarios with a three-row CSV](tests/handoff.md) (Chinese).
 
 </details>
 
-## Try a prompt
+## Upgrading
 
-Send these examples separately. The skill files are written in Chinese. You can request replies in English.
+Download and extract the new version from [Releases](https://github.com/jakson121/expert-workflows/releases). In the directory containing the **new** `install.py`, preview the changes. Review the plan before applying and checking the update.
 
-```text
-$universal-workflow My three temperature errors are +2, −4, and +3 °C. In one paragraph, explain how mean absolute error differs from mean signed error. Reply in English.
+**Windows · PowerShell**
+
+```powershell
+py -3 .\install.py --update --dry-run
+py -3 .\install.py --update
+py -3 .\install.py --check
 ```
 
-```text
-$multi-agent-brief Write a brief for two teaching assistants to calculate class averages. Count zeros, exclude absences, and leave the source read-only.
+**macOS / Linux · Terminal**
+
+```sh
+python3 ./install.py --update --dry-run
+python3 ./install.py --update
+python3 ./install.py --check
 ```
 
-```text
-$expert-acceptance Propose five criteria for this report. Expand the most important one. Leave the report unchanged and do not score it yet.
-```
+Only unmodified copies managed by this installer are replaced. Previous files are backed up under `~/.expert-workflows/backups/`. Existing copies of `grilling` are preserved. See [upstream versions and update links](SOURCES.md).
 
-## How the skills work together
+## Troubleshooting
 
-1. **Clarify.** The general workflow uses an interview when needed. The brief starts with Grill Me to confirm goals, constraints, and failure cases.
-2. **Preview.** Both workflows share the acceptance skill. The lead agent tests the rubric against a counterexample, then shows five short lines with weights and observable outcomes. Ask to expand any one of them.
-3. **Choose.** Reply `A` to accept. With `B, give the denominator check 40 points and rebalance the rest`, review just the changes before proceeding. The brief combines that confirmation with approval of the plan and boundaries. Only the general workflow offers `C`. Request basic checks up front to skip the preview.
-4. **Verify.** Formal acceptance requires at least 95/100, verified critical requirements, and no unresolved critical or important issues. Missing evidence means the result is unverified. A brief contains future task and integration checks. Only the document is scored during planning.
-
-For example, two assistants can produce matching tables while both omit a student who scored zero. Recounting from the source roster catches the shared error.
-
-## Updates
-
-Get the new bundle from [Releases](https://github.com/jakson121/expert-workflows/releases) or update your Git checkout. Run these commands in the updated folder.
-
-```shell
-python install.py --update --dry-run
-python install.py --update
-python install.py --check
-```
-
-Only unmodified workflow folders managed by this installer are upgraded. Previous versions go into `~/.expert-workflows/backups/`. Compare manual installations yourself. Follow the upstream projects for external skills. An existing interview skill is always preserved.
+| Symptom | Action |
+| --- | --- |
+| Windows cannot find `py` | Run `python --version`. If it reports Python 3.10 or later, replace `py -3` with `python`. |
+| `Duplicate` or two entries with the same name | Check `~/.agents/skills/`, `~/.codex/skills/`, a custom `CODEX_HOME` and project-level `.agents/skills/`. Back up extra copies outside the search path. |
+| `Different files` or `Unmanaged or edited` | Inspect the reported path. Follow the upgrade steps for managed copies. Back up and merge manual installations and local edits separately. |
+| `Package mismatch` | Download the full archive again and extract it into a clean directory. Avoid mixing files from different versions. |
 
 ## Credits and versions
 
