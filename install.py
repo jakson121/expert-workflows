@@ -41,7 +41,7 @@ def bundle():
         value, name = row.split("  ", 1)
         require(name not in expected, f"Repeated manifest entry: {name}")
         expected[name] = value
-    actual = {f"{area}/{k}": v for area in ("skills", "dependencies")
+    actual = {f"{area}/{k}": v for area in ("skills", "dependencies", "_workflow_yaml")
               for k, v in inventory(ROOT / area).items()}
     changed = sorted(k for k in actual.keys() | expected.keys() if actual.get(k) != expected.get(k))
     require(not changed, f"Package mismatch. Download a fresh copy: {changed}")
@@ -59,6 +59,19 @@ def bundle():
     return versions.pop(), files
 
 
+def check_interview(folder):
+    """Catch missing metadata or instructions without pinning a user's local version."""
+    source = folder / "SKILL.md"
+    message = f"Check existing grilling: {source}. Expected a name, description and instructions."
+    require(source.is_file(), message)
+    parts = re.split(r"^---[ \t]*$", source.read_text(encoding="utf-8-sig"), maxsplit=2, flags=re.M)
+    require(len(parts) == 3 and not parts[0].strip() and parts[2].strip(), message)
+    # Load the bundled node reader only after bundle() has checked its files.
+    from _workflow_yaml import skill_fields
+    fields = skill_fields(parts[1])
+    require(fields.get("name") == INTERVIEW and fields.get("description"), message)
+
+
 def plan(home, roots, args, records, files):
     actions = []
     for name, source in files.items():
@@ -66,10 +79,8 @@ def plan(home, roots, args, records, files):
         require(len(found) < 2, f"Duplicate {name}. Keep one copy: {found}")
         dest = found[0] if found else roots[0] / name
         if found and name == INTERVIEW:
-            body = (dest / "SKILL.md").read_text(encoding="utf-8")
-            require(re.search(r"^name:\s*['\"]?grilling['\"]?\s*$", body, re.M),
-                    f"Check existing grilling: {dest}")
-            print(f"KEEP   {dest} (external interview skill, never overwritten)")
+            check_interview(dest)
+            print(f"KEEP   {dest} (existing interview skill, structure checked, never overwritten)")
             continue
         incoming = inventory(source)
         if name == INTERVIEW:
@@ -164,6 +175,8 @@ def main():
 
 
 if __name__ == "__main__":
+    # Keep the offline installer tree unchanged across ordinary installs and checks.
+    sys.dont_write_bytecode = True
     try:
         main()
     except (OSError, ValueError, IndexError) as err:

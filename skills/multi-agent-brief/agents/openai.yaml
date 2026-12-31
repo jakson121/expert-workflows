@@ -1,4 +1,4 @@
 interface:
   display_name: "多 Agent 任务书"
-  short_description: "为复杂且可拆分的任务明确分工、交接和标准，交付可直接接手的任务书"
-  default_prompt: "请用 $multi-agent-brief 编写任务书，明确分工和交接，写入已确认的项目及子任务标准，交付后停止。"
+  short_description: "确认需求、方案和分工，独立验收多 Agent 任务书，分开文稿与实施"
+  default_prompt: "请用 $multi-agent-brief 编写任务书，先用 Grill Me 核清需求，再确认方案和标准，独立验收文稿后交付并停止。"

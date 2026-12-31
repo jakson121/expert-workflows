@@ -1,8 +1,13 @@
 # Expert Workflows
 
-[简体中文](README.md) · **English**　|　[Download v1.0.0](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip) · [Installation](#installation) · [Usage](#usage) · [Upgrading](#upgrading) · [Changelog](CHANGELOG.md)
+[简体中文](README.md) · **English**　|　[Download v1.1](https://github.com/jakson121/expert-workflows/releases/download/v1.1/expert-workflows-1.1.zip) · [Installation](#installation) · [Usage](#usage) · [Upgrading](#upgrading) · [Changelog](CHANGELOG.md)
 
 Three skills for Codex. Complete a task, plan work across multiple agents, or independently review a deliverable.
+
+**Two fixes in v1.1**
+
+- **Grill Me runs before criteria are drafted.** Universal Workflow and Multi-Agent Brief both call `grilling`, even if you choose a review mode up front or ask to start immediately. Confirmed decisions carry over unless something changes.
+- **A separate agent tests the deliverable.** A reviewer with a fresh context checks the exact version against the original requirements and can veto it. The lead verifies the evidence and cannot approve its own work. Revisions require a new reviewer.
 
 ![A fox carries out the work, a beaver plans it, and an owl checks the result.](assets/workflows.webp)
 
@@ -14,11 +19,11 @@ Three skills for Codex. Complete a task, plan work across multiple agents, or in
 
 ## Installation
 
-**Requirements**　Codex and Python 3.10 or later. The installer runs offline using only the Python standard library. For an existing installation, see [Upgrading](#upgrading).
+**Requirements**　Codex and Python 3.10 or later. The installer runs offline with a bundled YAML reader. No additional Python packages are required. For an existing installation, see [Upgrading](#upgrading).
 
 ### 1. Download and extract
 
-Download [expert-workflows-1.0.0.zip](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip). Extract it and open a terminal in the directory containing `install.py`.
+Download [expert-workflows-1.1.zip](https://github.com/jakson121/expert-workflows/releases/download/v1.1/expert-workflows-1.1.zip). Extract it and open a terminal in the directory containing `install.py`.
 
 ### 2. Install and check
 
@@ -38,7 +43,7 @@ python3 ./install.py
 python3 ./install.py --check
 ```
 
-The check should print `Expert Workflows 1.0.0` and end with `Verification complete.` The default destination is `~/.agents/skills/` for the current user. The installer keeps any existing copy of `grilling`.
+The check should print `Expert Workflows 1.1` and end with `Verification complete.` The default destination is `~/.agents/skills/` for the current user. The installer preserves existing copies of `grilling` and checks for a name, description and instructions. If absent, it installs the bundled original. Try the example below to verify how a custom copy behaves.
 
 ### 3. Verify in Codex
 
@@ -48,12 +53,12 @@ Open a new conversation, type `$`, select `universal-workflow` and try the follo
 $universal-workflow Skip formal scoring. Calculate the mean absolute error for +2, −4 and +3 °C.
 ```
 
-The expected answer is **3 °C**. If the skills do not appear, restart Codex and try again. See [how Codex discovers skills](https://developers.openai.com/codex/skills/).
+On the first run, expect a short recap and a request to confirm the task if there are no open decisions. Once confirmed, the answer should be **3 °C**. If the skills do not appear, restart Codex and try again. See [how Codex discovers skills](https://developers.openai.com/codex/skills/).
 
 <details>
 <summary>Verify the download, preview changes or install manually</summary>
 
-- **Check the archive**　Download the [SHA-256 checksum](https://github.com/jakson121/expert-workflows/releases/download/v1.0.0/expert-workflows-1.0.0.zip.sha256) alongside the ZIP. Run `Get-FileHash .\expert-workflows-1.0.0.zip -Algorithm SHA256` on Windows, `shasum -a 256 expert-workflows-1.0.0.zip` on macOS, or `sha256sum expert-workflows-1.0.0.zip` on Linux. Compare the result with the downloaded checksum.
+- **Check the archive**　Download the [SHA-256 checksum](https://github.com/jakson121/expert-workflows/releases/download/v1.1/expert-workflows-1.1.zip.sha256) alongside the ZIP. Run `Get-FileHash .\expert-workflows-1.1.zip -Algorithm SHA256` on Windows, `shasum -a 256 expert-workflows-1.1.zip` on macOS, or `sha256sum expert-workflows-1.1.zip` on Linux. Compare the result with the downloaded checksum.
 - **Preview changes**　Append `--dry-run` to the installation command in step 2 to see the plan without writing files.
 - **Manual setup**　Copy the three folders inside [skills](skills) into `~/.agents/skills/`. Each folder must contain its own `SKILL.md`. If `grilling` is missing, copy [dependencies/grilling](dependencies/grilling) alongside the other skills and put the [upstream license](dependencies/grilling-LICENSE.txt) in that folder as `LICENSE`. Maintain manual copies by hand.
 
@@ -63,13 +68,13 @@ The expected answer is **3 °C**. If the skills do not appear, restart Codex and
 
 The skill files are written in Chinese. You can request replies in English.
 
-**Complete a task**　By default, review five proposed criteria and choose A to accept, B to customize or C to skip formal scoring. Basic checks still run under C.
+**Complete a task**　Once requirements are confirmed, review five proposed criteria unless you already chose a mode. Choose A to accept, B to customize or C to skip formal scoring. C still includes clarification and basic checks.
 
 ```text
 $universal-workflow Compare the results of these three simulations and prepare a one-page lab report.
 ```
 
-**Write a brief only**　Confirm the requirements, approach and scope. The brief supports A or B. It is always checked, and a planning-only request stops at the document.
+**Write a brief only**　Confirm the requirements, project criteria, approach and roles. Choose A or B for an independent review of the brief. Execution requires separate authorization.
 
 ```text
 $multi-agent-brief Plan input checks, plotting and report writing. Specify each deliverable and how to verify it.
@@ -97,12 +102,18 @@ $universal-workflow Use $multi-agent-brief to plan input checks, plotting and wr
 $universal-workflow Have multiple agents carry out the attached simulation-brief.md v2 and deliver the combined report.
 ```
 
-Multi-agent execution requires a host that supports delegation. The lead agent independently checks the combined result. For example, two matching tables can both omit a student who scored zero. Recounting from the original roster catches that error.
+If a new decision affects the outcome, the lead pauses the affected work and asks only about what changed. Agents look up facts they can verify.
+
+### How to verify an independent review
+
+Both A and B require a fresh reviewer who took no part in producing the work. The reviewer tests the combined result. For example, two matching tables can both omit a student who scored zero. Recounting from the original roster catches that error.
+
+Formal review requires a host that can start an independent agent. Missing delegation or key evidence blocks approval. For file reviews in Codex with local records, the [verification script](skills/expert-acceptance/scripts/review_gate.py) checks the dispatch and final report in the two relevant local threads and compares file hashes for the specified inputs and deliverables. The script runs locally and uploads nothing. The lead must still assess whether the tests were sufficient. See the [review procedure](skills/expert-acceptance/references/independent-review.md) (Chinese).
 
 <details>
 <summary>Acceptance criteria and custom weights</summary>
 
-- The lead agent clarifies the goal, drafts five criteria and tests them against a counterexample. The preview shows each check, its weight and the expected result.
+- The lead uses Grill Me to clarify the goal. After confirmation, the lead drafts five criteria and tests them against a counterexample. The preview shows each check, its weight and the expected result.
 - Reply `B, give data verification 40 points and rebalance the rest` to see the changes. The same agreed criteria apply to execution and rechecks.
 - Passing requires at least 95/100, all critical requirements verified and no unresolved critical or important issues. If no failure is established but key evidence is missing, the result remains unverified.
 - [Try the handoff, revision and error scenarios with a three-row CSV](tests/handoff.md) (Chinese).
@@ -111,7 +122,7 @@ Multi-agent execution requires a host that supports delegation. The lead agent i
 
 ## Upgrading
 
-These steps also work if your test build has a higher version number than 1.0.0. The installer compares file contents.
+Use the v1.1 installer to upgrade from v1.0.0 or an early test build. It compares file contents, so a higher test build number is fine.
 
 Download and extract the new version from [Releases](https://github.com/jakson121/expert-workflows/releases). In the directory containing the **new** `install.py`, preview the changes. Review the plan before applying and checking the update.
 
@@ -137,6 +148,8 @@ Only unmodified copies managed by this installer are replaced. Previous files ar
 
 | Symptom | Action |
 | --- | --- |
+| No follow-up questions | Check whether `grilling` ran and carried over a previous confirmation. Open decisions that affect the result still require your input. Try the [conflicting instructions example](tests/handoff.md) (Chinese). |
+| `Check existing grilling` | Back up the file at the reported path. Compare its `name`, `description` and instructions with the [bundled version](dependencies/grilling/SKILL.md). Repair it and retry. The installer never overwrites existing copies. |
 | Windows cannot find `py` | Run `python --version`. If it reports Python 3.10 or later, replace `py -3` with `python`. |
 | `Duplicate` or two entries with the same name | Check `~/.agents/skills/`, `~/.codex/skills/`, a custom `CODEX_HOME` and project-level `.agents/skills/`. Back up extra copies outside the search path. |
 | `Different files` or `Unmanaged or edited` | Inspect the reported path. Follow the upgrade steps for managed copies. Back up and merge manual installations and local edits separately. |
@@ -157,4 +170,4 @@ Optional software tools including `autoplan`, `plan-eng-review`, `review` and `q
 
 [Module credits, update links and licensing](SOURCES.md) · [Software routing guide in Chinese](skills/universal-workflow/references/software.md)
 
-Only `grilling` is bundled. The other suites are optional. The original illustration was generated with OpenAI's image tool. No open-source license has been selected for this project's original material.
+The only bundled third-party skill is `grilling`. The installer also includes [PyYAML reader modules and their license](SOURCES.md) for use in the extracted directory. The original illustration was generated with OpenAI's image tool. No open-source license has been selected for this project's original material.

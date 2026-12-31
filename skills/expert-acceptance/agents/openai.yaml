@@ -1,4 +1,4 @@
 interface:
   display_name: "专家质量验收"
-  short_description: "按任务拟定并检查五项标准，提供精简预览，按证据验收与复验"
-  default_prompt: "请用 $expert-acceptance 制定或核对标准，预览时只给五项简版和通过条件，验收时按同一版标准核实证据。"
+  short_description: "预览五项标准，正式验收由未参与制作的独立 Agent 对最终版实测和复验"
+  default_prompt: "请用 $expert-acceptance 核对标准，正式验收时另派独立 Agent 实测最终版并核对证据，再报告结论。"

@@ -1,4 +1,4 @@
 interface:
   display_name: "通用工作流"
-  short_description: "直接完成任务，或沿用已确认的任务书组织多个 Agent 协作执行"
-  default_prompt: "请用 $universal-workflow 完成任务，已有任务书就沿用已确认的分工和标准，只补缺口。"
+  short_description: "先核清需求再确定验收方式，复杂任务主动分工，正式交付另派独立验收人"
+  default_prompt: "请用 $universal-workflow 完成任务，先用 Grill Me 核清需求，沿用已确认的决定，按需分工，正式验收另派独立 Agent 实测。"

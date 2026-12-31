@@ -1,2 +1,4 @@
 * text=auto eol=lf
 *.webp binary
+# Preserve upstream whitespace in the byte-for-byte PyYAML reader snapshot.
+_workflow_yaml/upstream/*.py linguist-vendored -whitespace
